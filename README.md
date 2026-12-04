@@ -2,8 +2,8 @@
 
 Open-source library of **rigged, style-portable SVG vector graphics** built for [SlowFrame](https://github.com/its-ash/slowframe) Motion 3D and any web or video animation engine.
 
-- **Live Landing Page & Inspector:** https://its-ash.github.io/slowframe-vectors/
-- **Machine-Readable Index:** https://its-ash.github.io/slowframe-vectors/index.json
+- **Live Landing Page & Inspector:** https://itsash.in/slowframe-vectors/
+- **Machine-Readable Index:** https://itsash.in/slowframe-vectors/index.json
 
 ## Why Rigged Vectors?
 Every vector in this library follows three rules:
@@ -15,7 +15,7 @@ Every vector in this library follows three rules:
 Fetch the index to check if a vector already exists before generating a new one:
 
 ```js
-const index = await fetch('https://its-ash.github.io/slowframe-vectors/index.json').then((r) => r.json());
+const index = await fetch('https://itsash.in/slowframe-vectors/index.json').then((r) => r.json());
 const match = index.vectors.find((v) => v.tags.includes('mosfet'));
 const svg = await fetch(match.url).then((r) => r.text());
 ```

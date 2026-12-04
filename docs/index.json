@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "name": "slowframe-vectors",
-  "homepage": "https://its-ash.github.io/slowframe-vectors/",
-  "generatedAt": "2026-12-04T06:31:15.164Z",
+  "homepage": "https://itsash.in/slowframe-vectors/",
+  "generatedAt": "2026-12-04T06:33:47.092Z",
   "count": 12,
   "categories": [
     "characters",
@@ -62,7 +62,7 @@
       "viewBox": "0 0 512 512",
       "bytes": 2763,
       "path": "vectors/characters/bot-narrator.svg",
-      "url": "https://its-ash.github.io/slowframe-vectors/vectors/characters/bot-narrator.svg"
+      "url": "https://itsash.in/slowframe-vectors/vectors/characters/bot-narrator.svg"
     },
     {
       "id": "ic-qfp-package",
@@ -118,7 +118,7 @@
       "viewBox": "0 0 512 512",
       "bytes": 6148,
       "path": "vectors/electronics/ic-qfp-package.svg",
-      "url": "https://its-ash.github.io/slowframe-vectors/vectors/electronics/ic-qfp-package.svg"
+      "url": "https://itsash.in/slowframe-vectors/vectors/electronics/ic-qfp-package.svg"
     },
     {
       "id": "logic-gate-and",
@@ -164,7 +164,7 @@
       "viewBox": "0 0 512 512",
       "bytes": 1525,
       "path": "vectors/electronics/logic-gate-and.svg",
-      "url": "https://its-ash.github.io/slowframe-vectors/vectors/electronics/logic-gate-and.svg"
+      "url": "https://itsash.in/slowframe-vectors/vectors/electronics/logic-gate-and.svg"
     },
     {
       "id": "logic-gate-not",
@@ -210,7 +210,7 @@
       "viewBox": "0 0 512 512",
       "bytes": 1438,
       "path": "vectors/electronics/logic-gate-not.svg",
-      "url": "https://its-ash.github.io/slowframe-vectors/vectors/electronics/logic-gate-not.svg"
+      "url": "https://itsash.in/slowframe-vectors/vectors/electronics/logic-gate-not.svg"
     },
     {
       "id": "mosfet-nchannel",
@@ -259,7 +259,7 @@
       "viewBox": "0 0 512 512",
       "bytes": 4236,
       "path": "vectors/electronics/mosfet-nchannel.svg",
-      "url": "https://its-ash.github.io/slowframe-vectors/vectors/electronics/mosfet-nchannel.svg"
+      "url": "https://itsash.in/slowframe-vectors/vectors/electronics/mosfet-nchannel.svg"
     },
     {
       "id": "oscilloscope-wave",
@@ -300,7 +300,7 @@
       "viewBox": "0 0 512 512",
       "bytes": 1579,
       "path": "vectors/electronics/oscilloscope-wave.svg",
-      "url": "https://its-ash.github.io/slowframe-vectors/vectors/electronics/oscilloscope-wave.svg"
+      "url": "https://itsash.in/slowframe-vectors/vectors/electronics/oscilloscope-wave.svg"
     },
     {
       "id": "pcb-board-bus",
@@ -343,7 +343,7 @@
       "viewBox": "0 0 512 512",
       "bytes": 2566,
       "path": "vectors/electronics/pcb-board-bus.svg",
-      "url": "https://its-ash.github.io/slowframe-vectors/vectors/electronics/pcb-board-bus.svg"
+      "url": "https://itsash.in/slowframe-vectors/vectors/electronics/pcb-board-bus.svg"
     },
     {
       "id": "rocket-launch",
@@ -389,7 +389,7 @@
       "viewBox": "0 0 512 512",
       "bytes": 1654,
       "path": "vectors/scenes/rocket-launch.svg",
-      "url": "https://its-ash.github.io/slowframe-vectors/vectors/scenes/rocket-launch.svg"
+      "url": "https://itsash.in/slowframe-vectors/vectors/scenes/rocket-launch.svg"
     },
     {
       "id": "server-rack-node",
@@ -434,7 +434,7 @@
       "viewBox": "0 0 512 512",
       "bytes": 2220,
       "path": "vectors/scenes/server-rack-node.svg",
-      "url": "https://its-ash.github.io/slowframe-vectors/vectors/scenes/server-rack-node.svg"
+      "url": "https://itsash.in/slowframe-vectors/vectors/scenes/server-rack-node.svg"
     },
     {
       "id": "atom-orbital",
@@ -471,7 +471,7 @@
       "viewBox": "0 0 512 512",
       "bytes": 1886,
       "path": "vectors/science/atom-orbital.svg",
-      "url": "https://its-ash.github.io/slowframe-vectors/vectors/science/atom-orbital.svg"
+      "url": "https://itsash.in/slowframe-vectors/vectors/science/atom-orbital.svg"
     },
     {
       "id": "battery-cell",
@@ -518,7 +518,7 @@
       "viewBox": "0 0 512 512",
       "bytes": 2024,
       "path": "vectors/science/battery-cell.svg",
-      "url": "https://its-ash.github.io/slowframe-vectors/vectors/science/battery-cell.svg"
+      "url": "https://itsash.in/slowframe-vectors/vectors/science/battery-cell.svg"
     },
     {
       "id": "dna-helix",
@@ -557,7 +557,7 @@
       "viewBox": "0 0 512 512",
       "bytes": 2148,
       "path": "vectors/science/dna-helix.svg",
-      "url": "https://its-ash.github.io/slowframe-vectors/vectors/science/dna-helix.svg"
+      "url": "https://itsash.in/slowframe-vectors/vectors/science/dna-helix.svg"
     }
   ]
 }

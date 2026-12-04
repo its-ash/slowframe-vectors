@@ -9,7 +9,7 @@ const DOCS_DIR = path.join(ROOT, 'docs');
 const DOCS_VECTORS_DIR = path.join(DOCS_DIR, 'vectors');
 const META_PATH = path.join(VECTORS_DIR, 'catalog.meta.json');
 const CHECK_ONLY = process.argv.includes('--check');
-const BASE_URL = 'https://its-ash.github.io/slowframe-vectors';
+const BASE_URL = 'https://itsash.in/slowframe-vectors';
 
 const FORBIDDEN_PATTERNS = [
   { re: /<script\b/i, reason: 'contains forbidden <script> tag' },
