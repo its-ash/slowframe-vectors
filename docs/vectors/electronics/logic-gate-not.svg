@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <title>NOT Inverter Gate</title>
+  <g id="input-lead" stroke="var(--sf-accent, #fbbf24)" stroke-width="10" stroke-linecap="round">
+    <path d="M44 256 H142" />
+    <circle cx="54" cy="256" r="16" fill="var(--sf-accent, #fbbf24)" stroke="var(--sf-ink, #f8fafc)" stroke-width="4" />
+  </g>
+  <g id="output-lead" stroke="var(--sf-accent2, #34d399)" stroke-width="10" stroke-linecap="round">
+    <path d="M384 256 H468" />
+    <circle cx="458" cy="256" r="16" fill="var(--sf-accent2, #34d399)" stroke="var(--sf-ink, #f8fafc)" stroke-width="4" />
+  </g>
+  <g id="gate-triangle">
+    <path d="M142 128 L338 256 L142 384 Z" fill="var(--sf-surface, #1e293b)" stroke="var(--sf-ink, #f8fafc)" stroke-width="8" stroke-linejoin="round" />
+    <path d="M164 166 L296 256 L164 346 Z" fill="var(--sf-primary, #0f172a)" stroke="var(--sf-accent, #fbbf24)" stroke-opacity="0.4" stroke-width="3" stroke-linejoin="round" />
+  </g>
+  <g id="signal-core">
+    <circle cx="212" cy="256" r="16" fill="var(--sf-accent, #fbbf24)" />
+    <path d="M196 256 H228" stroke="var(--sf-primary, #0f172a)" stroke-width="4" stroke-linecap="round" />
+  </g>
+  <g id="invert-bubble">
+    <circle cx="364" cy="256" r="24" fill="var(--sf-surface, #1e293b)" stroke="var(--sf-accent2, #34d399)" stroke-width="8" />
+    <circle cx="364" cy="256" r="8" fill="var(--sf-accent2, #34d399)" />
+  </g>
+</svg>

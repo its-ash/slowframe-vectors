@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <title>Electrochemical Battery Cell</title>
+  <g id="positive-cap">
+    <rect x="206" y="44" width="100" height="36" rx="10" fill="var(--sf-accent, #fbbf24)" stroke="var(--sf-ink, #f8fafc)" stroke-width="4" />
+  </g>
+  <g id="casing">
+    <rect x="128" y="76" width="256" height="392" rx="28" fill="var(--sf-surface, #1e293b)" stroke="var(--sf-ink, #f8fafc)" stroke-width="6" />
+  </g>
+  <g id="electrolyte">
+    <rect x="148" y="100" width="216" height="344" rx="16" fill="var(--sf-primary, #0f172a)" />
+  </g>
+  <g id="cathode">
+    <rect x="164" y="122" width="44" height="300" rx="10" fill="var(--sf-accent, #fbbf24)" fill-opacity="0.26" stroke="var(--sf-accent, #fbbf24)" stroke-width="3.5" />
+    <path d="M174 156 H198 M186 144 V168" stroke="var(--sf-accent, #fbbf24)" stroke-width="4" stroke-linecap="round" />
+  </g>
+  <g id="anode">
+    <rect x="304" y="122" width="44" height="300" rx="10" fill="var(--sf-accent2, #34d399)" fill-opacity="0.26" stroke="var(--sf-accent2, #34d399)" stroke-width="3.5" />
+    <path d="M314 156 H338" stroke="var(--sf-accent2, #34d399)" stroke-width="4" stroke-linecap="round" />
+  </g>
+  <g id="charge-bars">
+    <rect x="224" y="346" width="64" height="24" rx="6" fill="var(--sf-accent2, #34d399)" />
+    <rect x="224" y="308" width="64" height="24" rx="6" fill="var(--sf-accent2, #34d399)" />
+    <rect x="224" y="270" width="64" height="24" rx="6" fill="var(--sf-accent, #fbbf24)" />
+    <rect x="224" y="232" width="64" height="24" rx="6" fill="var(--sf-accent, #fbbf24)" fill-opacity="0.5" />
+  </g>
+  <g id="ion-flow">
+    <path d="M214 196 H298" stroke="var(--sf-ink, #f8fafc)" stroke-opacity="0.5" stroke-width="3" stroke-dasharray="6 6" />
+    <circle cx="236" cy="196" r="8" fill="var(--sf-accent, #fbbf24)" />
+    <circle cx="274" cy="196" r="8" fill="var(--sf-accent2, #34d399)" />
+    <path d="M256 128 L236 164 H256 L248 192 L276 154 H256 Z" fill="var(--sf-accent, #fbbf24)" />
+  </g>
+</svg>

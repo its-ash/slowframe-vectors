@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <title>Binary Signal Oscilloscope</title>
+  <g id="frame">
+    <rect x="36" y="84" width="440" height="344" rx="24" fill="var(--sf-primary, #0b1220)" stroke="var(--sf-ink, #e2e8f0)" stroke-width="5" />
+    <rect x="56" y="106" width="400" height="300" rx="14" fill="var(--sf-surface, #111827)" stroke="var(--sf-accent2, #34d399)" stroke-opacity="0.35" stroke-width="2" />
+  </g>
+  <g id="grid" stroke="var(--sf-ink, #e2e8f0)" stroke-opacity="0.14" stroke-width="1.5">
+    <path d="M56 166 H456 M56 226 H456 M56 286 H456 M56 346 H456" />
+    <path d="M106 106 V406 M156 106 V406 M206 106 V406 M256 106 V406 M306 106 V406 M356 106 V406 M406 106 V406" />
+  </g>
+  <g id="clock-wave" stroke="var(--sf-accent, #fbbf24)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M72 214 H106 V146 H156 V214 H206 V146 H256 V214 H306 V146 H356 V214 H406 V146 H440" />
+  </g>
+  <g id="data-wave" stroke="var(--sf-accent2, #34d399)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M72 356 H106 V292 H206 V356 H256 V292 H306 V356 H356 V292 H440" />
+  </g>
+  <g id="cursor-beam">
+    <path d="M256 106 V406" stroke="var(--sf-ink, #f8fafc)" stroke-opacity="0.55" stroke-width="2.5" stroke-dasharray="6 6" />
+    <circle cx="256" cy="214" r="9" fill="var(--sf-accent, #fbbf24)" stroke="var(--sf-ink, #f8fafc)" stroke-width="3" />
+    <circle cx="256" cy="292" r="9" fill="var(--sf-accent2, #34d399)" stroke="var(--sf-ink, #f8fafc)" stroke-width="3" />
+  </g>
+</svg>

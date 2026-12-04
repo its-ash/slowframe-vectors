@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <title>MOSFET Transistor Cross-Section</title>
+  <defs>
+    <linearGradient id="mos-sub" x1="48" y1="244" x2="464" y2="438" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="var(--sf-surface, #1e293b)" />
+      <stop offset="1" stop-color="var(--sf-primary, #0f172a)" />
+    </linearGradient>
+  </defs>
+
+  <g id="p-substrate">
+    <rect x="44" y="236" width="424" height="202" rx="18" fill="url(#mos-sub)" stroke="var(--sf-ink, #e2e8f0)" stroke-width="4" />
+    <path d="M64 388 H448" stroke="var(--sf-ink, #e2e8f0)" stroke-opacity="0.18" stroke-width="2" stroke-dasharray="8 8" />
+    <path d="M64 414 H448" stroke="var(--sf-ink, #e2e8f0)" stroke-opacity="0.14" stroke-width="2" stroke-dasharray="6 10" />
+  </g>
+
+  <g id="source-well">
+    <path d="M74 236 H184 V328 C184 344 170 356 154 356 H104 C88 356 74 344 74 328 Z" fill="var(--sf-accent2, #34d399)" fill-opacity="0.28" stroke="var(--sf-accent2, #34d399)" stroke-width="3.5" />
+    <circle cx="110" cy="296" r="6" fill="var(--sf-accent2, #34d399)" />
+    <circle cx="144" cy="316" r="6" fill="var(--sf-accent2, #34d399)" />
+    <circle cx="152" cy="274" r="6" fill="var(--sf-accent2, #34d399)" />
+  </g>
+
+  <g id="drain-well">
+    <path d="M328 236 H438 V328 C438 344 424 356 408 356 H358 C342 356 328 344 328 328 Z" fill="var(--sf-accent2, #34d399)" fill-opacity="0.28" stroke="var(--sf-accent2, #34d399)" stroke-width="3.5" />
+    <circle cx="364" cy="278" r="6" fill="var(--sf-accent2, #34d399)" />
+    <circle cx="398" cy="306" r="6" fill="var(--sf-accent2, #34d399)" />
+    <circle cx="366" cy="322" r="6" fill="var(--sf-accent2, #34d399)" />
+  </g>
+
+  <g id="channel-glow">
+    <rect x="184" y="238" width="144" height="34" rx="6" fill="var(--sf-accent, #fbbf24)" fill-opacity="0.34" stroke="var(--sf-accent, #fbbf24)" stroke-width="2.5" />
+    <path d="M192 255 H320" stroke="var(--sf-accent, #fbbf24)" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 8" />
+  </g>
+
+  <g id="electrons">
+    <circle cx="164" cy="255" r="8" fill="var(--sf-accent, #fbbf24)" stroke="var(--sf-ink, #f8fafc)" stroke-width="2" />
+    <circle cx="212" cy="255" r="8" fill="var(--sf-accent, #fbbf24)" stroke="var(--sf-ink, #f8fafc)" stroke-width="2" />
+    <circle cx="256" cy="255" r="8" fill="var(--sf-accent, #fbbf24)" stroke="var(--sf-ink, #f8fafc)" stroke-width="2" />
+    <circle cx="300" cy="255" r="8" fill="var(--sf-accent, #fbbf24)" stroke="var(--sf-ink, #f8fafc)" stroke-width="2" />
+    <circle cx="348" cy="255" r="8" fill="var(--sf-accent, #fbbf24)" stroke="var(--sf-ink, #f8fafc)" stroke-width="2" />
+  </g>
+
+  <g id="gate-oxide">
+    <rect x="168" y="198" width="176" height="38" rx="6" fill="var(--sf-ink, #f8fafc)" fill-opacity="0.16" stroke="var(--sf-ink, #e2e8f0)" stroke-width="3" />
+    <path d="M188 217 H324" stroke="var(--sf-ink, #e2e8f0)" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="4 6" />
+  </g>
+
+  <g id="gate-electrode">
+    <rect x="186" y="150" width="140" height="48" rx="8" fill="var(--sf-accent, #fbbf24)" stroke="var(--sf-ink, #0f172a)" stroke-width="3.5" />
+    <path d="M256 64 V150" stroke="var(--sf-accent, #fbbf24)" stroke-width="8" stroke-linecap="round" />
+    <circle cx="256" cy="64" r="14" fill="var(--sf-accent, #fbbf24)" stroke="var(--sf-ink, #f8fafc)" stroke-width="3" />
+  </g>
+
+  <g id="terminals" stroke-linecap="round">
+    <rect x="94" y="212" width="70" height="24" rx="5" fill="var(--sf-accent2, #34d399)" stroke="var(--sf-ink, #0f172a)" stroke-width="3" />
+    <path d="M129 94 V212" stroke="var(--sf-accent2, #34d399)" stroke-width="8" />
+    <circle cx="129" cy="94" r="13" fill="var(--sf-accent2, #34d399)" stroke="var(--sf-ink, #f8fafc)" stroke-width="3" />
+
+    <rect x="348" y="212" width="70" height="24" rx="5" fill="var(--sf-accent2, #34d399)" stroke="var(--sf-ink, #0f172a)" stroke-width="3" />
+    <path d="M383 94 V212" stroke="var(--sf-accent2, #34d399)" stroke-width="8" />
+    <circle cx="383" cy="94" r="13" fill="var(--sf-accent2, #34d399)" stroke="var(--sf-ink, #f8fafc)" stroke-width="3" />
+
+    <path d="M256 438 V474 M222 474 H290" stroke="var(--sf-ink, #e2e8f0)" stroke-width="5" />
+  </g>
+</svg>

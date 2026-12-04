@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <title>QFP Integrated Circuit Cutaway</title>
+  <defs>
+    <linearGradient id="ic-body-grad" x1="112" y1="112" x2="400" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="var(--sf-surface, #1e293b)" />
+      <stop offset="1" stop-color="var(--sf-primary, #0f172a)" />
+    </linearGradient>
+    <linearGradient id="ic-die-grad" x1="196" y1="196" x2="316" y2="316" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="var(--sf-accent2, #34d399)" stop-opacity="0.32" />
+      <stop offset="1" stop-color="var(--sf-accent, #fbbf24)" stop-opacity="0.18" />
+    </linearGradient>
+  </defs>
+
+  <g id="pins-top" stroke="var(--sf-ink, #0f172a)" stroke-width="2">
+    <rect x="150" y="54" width="16" height="58" rx="4" fill="var(--sf-accent, #fbbf24)" />
+    <rect x="184" y="54" width="16" height="58" rx="4" fill="var(--sf-accent, #fbbf24)" />
+    <rect x="218" y="54" width="16" height="58" rx="4" fill="var(--sf-accent, #fbbf24)" />
+    <rect x="252" y="54" width="16" height="58" rx="4" fill="var(--sf-accent, #fbbf24)" />
+    <rect x="286" y="54" width="16" height="58" rx="4" fill="var(--sf-accent, #fbbf24)" />
+    <rect x="320" y="54" width="16" height="58" rx="4" fill="var(--sf-accent, #fbbf24)" />
+    <rect x="354" y="54" width="16" height="58" rx="4" fill="var(--sf-accent, #fbbf24)" />
+  </g>
+
+  <g id="pins-bottom" stroke="var(--sf-ink, #0f172a)" stroke-width="2">
+    <rect x="150" y="400" width="16" height="58" rx="4" fill="var(--sf-accent, #fbbf24)" />
+    <rect x="184" y="400" width="16" height="58" rx="4" fill="var(--sf-accent, #fbbf24)" />
+    <rect x="218" y="400" width="16" height="58" rx="4" fill="var(--sf-accent, #fbbf24)" />
+    <rect x="252" y="400" width="16" height="58" rx="4" fill="var(--sf-accent, #fbbf24)" />
+    <rect x="286" y="400" width="16" height="58" rx="4" fill="var(--sf-accent, #fbbf24)" />
+    <rect x="320" y="400" width="16" height="58" rx="4" fill="var(--sf-accent, #fbbf24)" />
+    <rect x="354" y="400" width="16" height="58" rx="4" fill="var(--sf-accent, #fbbf24)" />
+  </g>
+
+  <g id="pins-left" stroke="var(--sf-ink, #0f172a)" stroke-width="2">
+    <rect x="54" y="150" width="58" height="16" rx="4" fill="var(--sf-accent, #fbbf24)" />
+    <rect x="54" y="184" width="58" height="16" rx="4" fill="var(--sf-accent, #fbbf24)" />
+    <rect x="54" y="218" width="58" height="16" rx="4" fill="var(--sf-accent, #fbbf24)" />
+    <rect x="54" y="252" width="58" height="16" rx="4" fill="var(--sf-accent, #fbbf24)" />
+    <rect x="54" y="286" width="58" height="16" rx="4" fill="var(--sf-accent, #fbbf24)" />
+    <rect x="54" y="320" width="58" height="16" rx="4" fill="var(--sf-accent, #fbbf24)" />
+    <rect x="54" y="354" width="58" height="16" rx="4" fill="var(--sf-accent, #fbbf24)" />
+  </g>
+
+  <g id="pins-right" stroke="var(--sf-ink, #0f172a)" stroke-width="2">
+    <rect x="400" y="150" width="58" height="16" rx="4" fill="var(--sf-accent, #fbbf24)" />
+    <rect x="400" y="184" width="58" height="16" rx="4" fill="var(--sf-accent, #fbbf24)" />
+    <rect x="400" y="218" width="58" height="16" rx="4" fill="var(--sf-accent, #fbbf24)" />
+    <rect x="400" y="252" width="58" height="16" rx="4" fill="var(--sf-accent, #fbbf24)" />
+    <rect x="400" y="286" width="58" height="16" rx="4" fill="var(--sf-accent, #fbbf24)" />
+    <rect x="400" y="320" width="58" height="16" rx="4" fill="var(--sf-accent, #fbbf24)" />
+    <rect x="400" y="354" width="58" height="16" rx="4" fill="var(--sf-accent, #fbbf24)" />
+  </g>
+
+  <g id="package-body">
+    <rect x="108" y="108" width="296" height="296" rx="22" fill="url(#ic-body-grad)" stroke="var(--sf-ink, #e2e8f0)" stroke-width="4" />
+    <rect x="124" y="124" width="264" height="264" rx="14" fill="var(--sf-primary, #0b1220)" stroke="var(--sf-accent, #fbbf24)" stroke-opacity="0.35" stroke-width="2" />
+  </g>
+
+  <g id="bond-wires" stroke="var(--sf-accent, #fbbf24)" stroke-width="2.5" stroke-linecap="round" opacity="0.9">
+    <path d="M158 124 L204 192 M192 124 L222 192 M226 124 L240 192 M260 124 L260 192 M294 124 L278 192 M328 124 L296 192 M362 124 L312 192" />
+    <path d="M158 388 L204 320 M192 388 L222 320 M226 388 L240 320 M260 388 L260 320 M294 388 L278 320 M328 388 L296 320 M362 388 L312 320" />
+    <path d="M124 158 L192 204 M124 192 L192 222 M124 226 L192 240 M124 260 L192 260 M124 294 L192 278 M124 328 L192 296 M124 362 L192 312" />
+    <path d="M388 158 L320 204 M388 192 L320 222 M388 226 L320 240 M388 260 L320 260 M388 294 L320 278 M388 328 L320 296 M388 362 L320 312" />
+  </g>
+
+  <g id="silicon-die">
+    <rect x="192" y="192" width="128" height="128" rx="8" fill="url(#ic-die-grad)" stroke="var(--sf-accent2, #34d399)" stroke-width="3" />
+    <rect x="206" y="206" width="44" height="44" rx="4" fill="var(--sf-accent2, #34d399)" fill-opacity="0.22" stroke="var(--sf-accent2, #34d399)" stroke-width="1.5" />
+    <rect x="262" y="206" width="44" height="44" rx="4" fill="var(--sf-accent, #fbbf24)" fill-opacity="0.22" stroke="var(--sf-accent, #fbbf24)" stroke-width="1.5" />
+    <rect x="206" y="262" width="44" height="44" rx="4" fill="var(--sf-accent, #fbbf24)" fill-opacity="0.22" stroke="var(--sf-accent, #fbbf24)" stroke-width="1.5" />
+    <rect x="262" y="262" width="44" height="44" rx="4" fill="var(--sf-accent2, #34d399)" fill-opacity="0.22" stroke="var(--sf-accent2, #34d399)" stroke-width="1.5" />
+    <path d="M256 206 V306 M206 256 H306" stroke="var(--sf-ink, #f8fafc)" stroke-opacity="0.6" stroke-width="2" />
+  </g>
+
+  <g id="die-glow">
+    <circle cx="256" cy="256" r="14" fill="var(--sf-accent, #fbbf24)" />
+    <circle cx="256" cy="256" r="24" stroke="var(--sf-accent2, #34d399)" stroke-width="2" stroke-dasharray="6 4" />
+  </g>
+
+  <g id="lid" opacity="0.24">
+    <path d="M126 126 H386 V386 H126 Z" fill="var(--sf-surface, #1e293b)" stroke="var(--sf-ink, #e2e8f0)" stroke-width="2" stroke-dasharray="8 6" />
+  </g>
+
+  <g id="pin1-notch">
+    <circle cx="144" cy="144" r="10" fill="var(--sf-accent, #fbbf24)" />
+    <circle cx="144" cy="144" r="4" fill="var(--sf-primary, #0f172a)" />
+  </g>
+</svg>

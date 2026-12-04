@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <title>AND Logic Gate</title>
+  <g id="input-a" stroke="var(--sf-accent, #fbbf24)" stroke-width="10" stroke-linecap="round">
+    <path d="M44 188 H164" />
+  </g>
+  <g id="input-b" stroke="var(--sf-accent, #fbbf24)" stroke-width="10" stroke-linecap="round">
+    <path d="M44 324 H164" />
+  </g>
+  <g id="output-lead" stroke="var(--sf-accent2, #34d399)" stroke-width="10" stroke-linecap="round">
+    <path d="M372 256 H468" />
+  </g>
+  <g id="gate-body">
+    <path d="M160 128 H252 C322 128 376 185 376 256 C376 327 322 384 252 384 H160 Z" fill="var(--sf-surface, #1e293b)" stroke="var(--sf-ink, #f8fafc)" stroke-width="8" stroke-linejoin="round" />
+    <path d="M184 156 H248 C302 156 346 201 346 256 C346 311 302 356 248 356 H184 Z" fill="var(--sf-primary, #0f172a)" stroke="var(--sf-accent2, #34d399)" stroke-opacity="0.45" stroke-width="3" />
+    <circle cx="256" cy="256" r="24" fill="var(--sf-accent2, #34d399)" fill-opacity="0.25" stroke="var(--sf-accent2, #34d399)" stroke-width="4" />
+  </g>
+  <g id="node-a">
+    <circle cx="54" cy="188" r="16" fill="var(--sf-accent, #fbbf24)" stroke="var(--sf-ink, #f8fafc)" stroke-width="4" />
+  </g>
+  <g id="node-b">
+    <circle cx="54" cy="324" r="16" fill="var(--sf-accent, #fbbf24)" stroke="var(--sf-ink, #f8fafc)" stroke-width="4" />
+  </g>
+  <g id="node-out">
+    <circle cx="458" cy="256" r="18" fill="var(--sf-accent2, #34d399)" stroke="var(--sf-ink, #f8fafc)" stroke-width="4" />
+  </g>
+</svg>

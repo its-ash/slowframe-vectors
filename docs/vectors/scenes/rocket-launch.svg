@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <title>Orbital Launch Rocket</title>
+  <g id="flame-outer">
+    <path d="M214 378 C206 426 232 462 256 486 C280 462 306 426 298 378 Z" fill="var(--sf-accent, #fbbf24)" />
+  </g>
+  <g id="flame-core">
+    <path d="M234 378 C230 408 244 432 256 448 C268 432 282 408 278 378 Z" fill="var(--sf-ink, #f8fafc)" />
+  </g>
+  <g id="fins">
+    <path d="M188 262 L116 336 V378 L194 344 Z" fill="var(--sf-accent, #fbbf24)" stroke="var(--sf-ink, #f8fafc)" stroke-width="4" stroke-linejoin="round" />
+    <path d="M324 262 L396 336 V378 L318 344 Z" fill="var(--sf-accent, #fbbf24)" stroke="var(--sf-ink, #f8fafc)" stroke-width="4" stroke-linejoin="round" />
+  </g>
+  <g id="nozzle">
+    <path d="M214 348 H298 L310 382 H202 Z" fill="var(--sf-primary, #0f172a)" stroke="var(--sf-ink, #e2e8f0)" stroke-width="4" stroke-linejoin="round" />
+  </g>
+  <g id="fuselage">
+    <path d="M188 156 H324 V348 H188 Z" fill="var(--sf-surface, #1e293b)" stroke="var(--sf-ink, #f8fafc)" stroke-width="5" />
+    <path d="M188 296 H324" stroke="var(--sf-accent2, #34d399)" stroke-width="6" />
+  </g>
+  <g id="nose-cone">
+    <path d="M256 36 C214 82 188 122 188 156 H324 C324 122 298 82 256 36 Z" fill="var(--sf-accent2, #34d399)" stroke="var(--sf-ink, #f8fafc)" stroke-width="5" stroke-linejoin="round" />
+  </g>
+  <g id="window">
+    <circle cx="256" cy="218" r="36" fill="var(--sf-primary, #0f172a)" stroke="var(--sf-accent, #fbbf24)" stroke-width="7" />
+    <path d="M238 204 C244 196 258 194 268 198" stroke="var(--sf-ink, #f8fafc)" stroke-width="4" stroke-linecap="round" opacity="0.7" />
+  </g>
+</svg>

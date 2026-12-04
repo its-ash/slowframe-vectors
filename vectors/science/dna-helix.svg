@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <title>DNA Double Helix</title>
+  <g id="base-pairs" stroke-width="8" stroke-linecap="round">
+    <path d="M168 88 H344" stroke="var(--sf-ink, #e2e8f0)" stroke-opacity="0.7" />
+    <path d="M188 138 H324" stroke="var(--sf-accent, #fbbf24)" />
+    <path d="M222 188 H290" stroke="var(--sf-accent2, #34d399)" />
+    <path d="M222 324 H290" stroke="var(--sf-accent, #fbbf24)" />
+    <path d="M188 374 H324" stroke="var(--sf-accent2, #34d399)" />
+    <path d="M168 424 H344" stroke="var(--sf-ink, #e2e8f0)" stroke-opacity="0.7" />
+  </g>
+  <g id="backbone-left" stroke="var(--sf-accent2, #34d399)" stroke-width="14" stroke-linecap="round">
+    <path d="M160 52 C160 154 352 178 352 256 C352 334 160 358 160 460" />
+  </g>
+  <g id="backbone-right" stroke="var(--sf-accent, #fbbf24)" stroke-width="14" stroke-linecap="round">
+    <path d="M352 52 C352 154 160 178 160 256 C160 334 352 358 352 460" />
+  </g>
+  <g id="glow-nodes">
+    <circle cx="168" cy="88" r="11" fill="var(--sf-accent2, #34d399)" stroke="var(--sf-primary, #0f172a)" stroke-width="3" />
+    <circle cx="344" cy="88" r="11" fill="var(--sf-accent, #fbbf24)" stroke="var(--sf-primary, #0f172a)" stroke-width="3" />
+    <circle cx="192" cy="138" r="11" fill="var(--sf-accent2, #34d399)" stroke="var(--sf-primary, #0f172a)" stroke-width="3" />
+    <circle cx="320" cy="138" r="11" fill="var(--sf-accent, #fbbf24)" stroke="var(--sf-primary, #0f172a)" stroke-width="3" />
+    <circle cx="256" cy="256" r="14" fill="var(--sf-ink, #f8fafc)" stroke="var(--sf-primary, #0f172a)" stroke-width="4" />
+    <circle cx="192" cy="374" r="11" fill="var(--sf-accent, #fbbf24)" stroke="var(--sf-primary, #0f172a)" stroke-width="3" />
+    <circle cx="320" cy="374" r="11" fill="var(--sf-accent2, #34d399)" stroke="var(--sf-primary, #0f172a)" stroke-width="3" />
+    <circle cx="168" cy="424" r="11" fill="var(--sf-accent2, #34d399)" stroke="var(--sf-primary, #0f172a)" stroke-width="3" />
+    <circle cx="344" cy="424" r="11" fill="var(--sf-accent, #fbbf24)" stroke="var(--sf-primary, #0f172a)" stroke-width="3" />
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+{
+  "name": "slowframe-vectors",
+  "version": "1.0.0",
+  "description": "Open-source library of rigged, style-portable animated vector graphics (SVGs) with machine-readable index for SlowFrame and web motion engines.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://its-ash.github.io/slowframe-vectors/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/its-ash/slowframe-vectors.git"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build-index.mjs",
+    "validate": "node scripts/build-index.mjs --check",
+    "dev": "node scripts/dev.mjs"
+  }
+}

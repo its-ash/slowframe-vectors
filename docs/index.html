@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        const saved = localStorage.getItem('sfv-color-scheme');
+        if (saved === 'light' || saved === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = saved;
+        }
+      } catch {}
+    </script>
+    <title>SlowFrame Vectors — Rigged, Style-Portable Animated SVG Library</title>
+    <meta
+      name="description"
+      content="Open-source catalog of rigged, token-themed 512x512 SVG vectors with named animatable layers and a machine-readable index.json for SlowFrame Motion 3D and web apps."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="./" class="brand">
+          <img src="./favicon.svg" alt="" width="24" height="24" class="brand-icon" />
+          <span class="brand-name">SlowFrame Vectors</span>
+          <span id="vector-count-badge" class="pill-badge tabular-nums">12 vectors</span>
+        </a>
+
+        <nav class="header-actions" aria-label="Primary">
+          <a href="./index.json" target="_blank" rel="noopener" class="btn-ghost">index.json</a>
+          <a href="https://github.com/its-ash/slowframe-vectors" target="_blank" rel="noopener" class="btn-ghost">GitHub</a>
+          <button
+            id="theme-toggle"
+            type="button"
+            class="btn-ghost"
+            aria-label="Toggle color theme"
+          >
+            <span class="theme-label-light">Dark</span>
+            <span class="theme-label-dark">Light</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <span class="eyebrow">Open-Source Rigged SVG Registry</span>
+            <h1>Animatable vector graphics indexed for motion engines.</h1>
+            <p class="hero-lead">
+              Every vector uses a clean 512x512 viewBox, named <code>&lt;g id&gt;</code> layers for
+              independent motion, and CSS color tokens that adapt to any visual style.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#catalog" class="btn-primary">Browse catalog</a>
+              <button
+                id="copy-index-url"
+                type="button"
+                class="btn-secondary mono-btn"
+                data-copy="https://its-ash.github.io/slowframe-vectors/index.json"
+              >
+                <span>Copy index.json URL</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-code-card" aria-label="Quick index lookup example">
+            <div class="code-card-head">
+              <span class="code-card-title">Lookup before generating</span>
+              <span class="code-card-tag">index.json v1</span>
+            </div>
+            <pre><code>const res = await fetch(
+  'https://its-ash.github.io/slowframe-vectors/index.json'
+);
+const { vectors } = await res.json();
+const chip = vectors.find((v) =&gt; v.tags.includes('mosfet'));
+// chip.parts -&gt; ['p-substrate', 'gate-electrode', 'channel-glow', ...]</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="catalog" class="catalog-section" aria-label="Vector catalog">
+        <div class="container">
+          <div class="toolbar">
+            <label class="search-field">
+              <span class="sr-only">Search vectors by name, tag, or layer part</span>
+              <input
+                id="search-input"
+                type="search"
+                placeholder="Search ic, mosfet, gate, dna, rocket, bot..."
+                autocomplete="off"
+              />
+            </label>
+
+            <div id="category-tabs" class="segmented-track" role="tablist" aria-label="Filter by category"></div>
+
+            <div class="palette-switcher" role="group" aria-label="Live SVG style tokens">
+              <span class="palette-label">Style tokens</span>
+              <div id="palette-buttons" class="palette-track"></div>
+            </div>
+          </div>
+
+          <div id="catalog-status" class="catalog-meta" aria-live="polite"></div>
+
+          <div id="vector-grid" class="vector-grid"></div>
+
+          <div id="empty-state" class="empty-state" hidden>
+            <p>No vectors match your filter yet.</p>
+            <button id="clear-filters" type="button" class="btn-secondary">Reset filters</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>
+          Maintained for <strong>SlowFrame Motion 3D</strong>. MIT License.
+        </p>
+        <p class="footer-links">
+          <a href="./index.json" target="_blank" rel="noopener">JSON Manifest</a>
+          <a href="https://github.com/its-ash/slowframe-vectors" target="_blank" rel="noopener">Source on GitHub</a>
+        </p>
+      </div>
+    </footer>
+
+    <dialog id="inspector-dialog" closedby="any" aria-labelledby="inspector-title">
+      <div class="dialog-shell">
+        <div class="dialog-header">
+          <div class="dialog-title-wrap">
+            <h1 id="inspector-title" class="dialog-title">Vector Inspector</h1>
+            <span id="inspector-category" class="pill-badge"></span>
+          </div>
+          <form method="dialog">
+            <button type="submit" class="btn-icon" aria-label="Close inspector" autofocus>&times;</button>
+          </form>
+        </div>
+
+        <div class="dialog-body">
+          <div class="inspector-stage-col">
+            <div id="inspector-stage" class="inspector-stage"></div>
+            <div class="inspector-stage-bar">
+              <button id="toggle-demo-anim" type="button" class="btn-secondary">Animate parts</button>
+              <span id="inspector-meta" class="inspector-meta tabular-nums"></span>
+            </div>
+          </div>
+
+          <div class="inspector-info-col">
+            <p id="inspector-desc" class="inspector-desc"></p>
+
+            <div class="inspector-block">
+              <div class="block-label">
+                <span>Animatable layers (<code>&lt;g id&gt;</code>)</span>
+                <button id="clear-part-focus" type="button" class="link-btn" hidden>Show all</button>
+              </div>
+              <div id="inspector-parts" class="parts-list"></div>
+            </div>
+
+            <div class="inspector-block">
+              <div class="block-label">Search tags</div>
+              <div id="inspector-tags" class="tags-list"></div>
+            </div>
+
+            <div class="inspector-block">
+              <div class="block-label">Use this vector</div>
+              <div class="action-grid">
+                <button id="copy-svg-btn" type="button" class="btn-primary">Copy SVG</button>
+                <button id="copy-url-btn" type="button" class="btn-secondary">Copy CDN URL</button>
+                <button id="copy-img-btn" type="button" class="btn-secondary">Copy &lt;img&gt; tag</button>
+                <a id="download-svg-btn" class="btn-secondary" download>Download .svg</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
