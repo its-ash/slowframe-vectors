@@ -1,6 +1,6 @@
 # SlowFrame Vectors
 
-Open-source repository of rigged, token-themed vector graphics (SVGs) for SlowFrame Motion 3D and web animation engines, hosted on GitHub Pages at `https://itsash.in/slowframe-vectors/`.
+Open-source repository of rigged, token-themed vector graphics (SVGs) for SlowFrame Motion 3D and web animation engines, hosted on GitHub Pages at `https://vectors.itsash.in/`.
 
 ## Structure
 - `vectors/<category>/<id>.svg` — Source rigged SVGs (`viewBox="0 0 512 512"`, semantic `<g id="...">` animatable parts, CSS custom property tokens `--sf-surface`, `--sf-primary`, `--sf-accent`, `--sf-accent2`, `--sf-ink`).

@@ -9,7 +9,8 @@ const DOCS_DIR = path.join(ROOT, 'docs');
 const DOCS_VECTORS_DIR = path.join(DOCS_DIR, 'vectors');
 const META_PATH = path.join(VECTORS_DIR, 'catalog.meta.json');
 const CHECK_ONLY = process.argv.includes('--check');
-const BASE_URL = 'https://itsash.in/slowframe-vectors';
+const BASE_URL = 'https://vectors.itsash.in';
+const CUSTOM_DOMAIN = 'vectors.itsash.in';
 
 const FORBIDDEN_PATTERNS = [
   { re: /<script\b/i, reason: 'contains forbidden <script> tag' },
@@ -171,6 +172,7 @@ async function main() {
   await fs.mkdir(DOCS_DIR, { recursive: true });
   await fs.writeFile(path.join(DOCS_DIR, 'index.json'), jsonText, 'utf8');
   await fs.writeFile(path.join(DOCS_DIR, '.nojekyll'), '', 'utf8');
+  await fs.writeFile(path.join(DOCS_DIR, 'CNAME'), `${CUSTOM_DOMAIN}\n`, 'utf8');
 
   await fs.rm(DOCS_VECTORS_DIR, { recursive: true, force: true });
   for (const file of files) {

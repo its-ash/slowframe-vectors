@@ -4,7 +4,7 @@
   "description": "Open-source library of rigged, style-portable animated vector graphics (SVGs) with machine-readable index for SlowFrame and web motion engines.",
   "type": "module",
   "license": "MIT",
-  "homepage": "https://itsash.in/slowframe-vectors/",
+  "homepage": "https://vectors.itsash.in/",
   "repository": {
     "type": "git",
     "url": "https://github.com/its-ash/slowframe-vectors.git"
