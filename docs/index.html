@@ -1,116 +1,369 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
     <script>
       try {
-        const saved = localStorage.getItem('sfv-color-scheme');
-        if (saved === 'light' || saved === 'dark') {
-          document.querySelector('meta[name="color-scheme"]').content = saved;
+        if (localStorage.getItem('sfv-theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
         }
       } catch {}
     </script>
-    <title>SlowFrame Vectors — Rigged, Style-Portable Animated SVG Library</title>
+    <title>SlowFrame Vectors: Rigged, Style-Portable SVG Library</title>
     <meta
       name="description"
-      content="Open-source catalog of rigged, token-themed 512x512 SVG vectors with named animatable layers and a machine-readable index.json for SlowFrame Motion 3D and web apps."
+      content="Open-source library of rigged, token-themed 512x512 SVG vectors with named animatable layers and a static index.json manifest."
     />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
     <header class="site-header">
       <div class="container header-inner">
         <a href="./" class="brand">
-          <img src="./favicon.svg" alt="" width="24" height="24" class="brand-icon" />
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" focusable="false">
+              <path d="m3.384 5.028 6.933-4.023L12.05 0l1.716 1.002 6.866 4.01 1.716 1.003v12.054l-1.71.988c-1.712.99-5.136 2.965-6.847 3.954L12.079 24l-1.735-1.002L3.4 18.992 1.665 17.99l-.002-1.992-.01-7.973-.001-1.992 1.732-1.005Zm14.68 9.478c.1.037.23.037.363.037.594 0 1.383-.333 1.779-.763.394-.392.76-1.152.76-1.778 0-.626-.366-1.386-.76-1.78-.396-.43-1.185-.762-1.779-.762-.134 0-.263 0-.398.038.135-.069.23-.169.299-.234.397-.392.76-1.187.76-1.811 0-.592-.363-1.381-.76-1.78-.397-.397-1.189-.755-1.783-.755-.625 0-1.414.358-1.81.755-.064.067-.13.165-.232.268.031-.103.031-.234.031-.368 0-.595-.325-1.38-.755-1.778-.394-.395-1.152-.757-1.78-.757-.626 0-1.384.362-1.781.757-.427.397-.752 1.183-.752 1.778 0 .134 0 .265.028.398-.066-.133-.165-.23-.23-.298-.395-.397-1.183-.755-1.809-.755-.593 0-1.386.358-1.781.755-.399.399-.76 1.188-.76 1.78 0 .624.361 1.419.76 1.811.069.065.162.13.263.234-.101-.038-.23-.038-.364-.038-.594 0-1.383.332-1.779.762-.397.394-.76 1.154-.76 1.78 0 .626.363 1.386.76 1.778.396.43 1.185.763 1.779.763.134 0 .263 0 .398-.037-.135.068-.228.168-.297.233-.399.39-.76 1.185-.76 1.811 0 .59.361 1.381.76 1.779.395.397 1.15.756 1.781.756.626 0 1.414-.36 1.81-.756.064-.066.13-.166.229-.267-.028.101-.028.234-.028.366 0 .59.325 1.381.752 1.778.397.398 1.155.759 1.781.759.628 0 1.386-.361 1.78-.759.43-.397.755-1.188.755-1.778 0-.132 0-.265-.03-.395.068.13.167.23.231.296.396.397 1.185.756 1.81.756.594 0 1.386-.36 1.783-.756.397-.398.76-1.189.76-1.779 0-.626-.363-1.42-.76-1.81-.069-.066-.164-.133-.263-.234Z"/>
+            </svg>
+          </span>
           <span class="brand-name">SlowFrame Vectors</span>
-          <span id="vector-count-badge" class="pill-badge tabular-nums">12 vectors</span>
         </a>
 
-        <nav class="header-actions" aria-label="Primary">
-          <a href="./index.json" target="_blank" rel="noopener" class="btn-ghost">index.json</a>
-          <a href="https://github.com/its-ash/slowframe-vectors" target="_blank" rel="noopener" class="btn-ghost">GitHub</a>
+        <nav class="header-nav" aria-label="Primary">
+          <a href="#catalog" class="nav-link">Catalog</a>
+          <a href="#architecture" class="nav-link">Architecture</a>
+          <a href="#api" class="nav-link">API</a>
+          <a
+            href="https://github.com/its-ash/slowframe-vectors"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="nav-link"
+          >GitHub</a>
+        </nav>
+
+        <div class="header-controls">
+          <a
+            href="./index.json"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-quiet btn-sm header-json-link"
+          >index.json</a>
           <button
             id="theme-toggle"
             type="button"
-            class="btn-ghost"
-            aria-label="Toggle color theme"
+            class="btn btn-quiet btn-sm theme-toggle"
+            aria-label="Switch to dark mode"
+            aria-pressed="false"
           >
-            <span class="theme-label-light">Dark</span>
-            <span class="theme-label-dark">Light</span>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <span class="theme-label-dark-action">Dark</span>
+            <span class="theme-label-light-action">Light</span>
           </button>
-        </nav>
+        </div>
       </div>
     </header>
 
-    <main>
-      <section class="hero">
-        <div class="container hero-inner">
+    <main id="main-content">
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="container hero-grid">
           <div class="hero-copy">
-            <span class="eyebrow">Open-Source Rigged SVG Registry</span>
-            <h1>Animatable vector graphics indexed for motion engines.</h1>
+            <h1 id="hero-heading" class="hero-title">Rigged vectors.<br />Built for motion.</h1>
             <p class="hero-lead">
-              Every vector uses a clean 512x512 viewBox, named <code>&lt;g id&gt;</code> layers for
-              independent motion, and CSS color tokens that adapt to any visual style.
+              Open-source 512x512 SVG graphics with named <code>&lt;g id&gt;</code> layers and
+              portable CSS color tokens. Inspect parts live or fetch directly from
+              <code>index.json</code>.
             </p>
-            <div class="hero-cta-row">
-              <a href="#catalog" class="btn-primary">Browse catalog</a>
+            <div class="hero-actions">
+              <a href="#catalog" class="btn btn-primary btn-lg">Explore catalog</a>
               <button
                 id="copy-index-url"
                 type="button"
-                class="btn-secondary mono-btn"
+                class="btn btn-secondary btn-lg"
                 data-copy="https://vectors.itsash.in/index.json"
               >
-                <span>Copy index.json URL</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span>Copy index.json</span>
               </button>
             </div>
+
+            <dl class="hero-metrics" aria-label="Library overview">
+              <div class="metric-item">
+                <dt>Vectors</dt>
+                <dd id="metric-vectors" class="tabular-nums">12</dd>
+              </div>
+              <div class="metric-item">
+                <dt>Named layers</dt>
+                <dd id="metric-layers" class="tabular-nums">75</dd>
+              </div>
+              <div class="metric-item">
+                <dt>Categories</dt>
+                <dd id="metric-categories" class="tabular-nums">4</dd>
+              </div>
+              <div class="metric-item">
+                <dt>CSS tokens</dt>
+                <dd class="tabular-nums">5</dd>
+              </div>
+            </dl>
           </div>
 
-          <div class="hero-code-card" aria-label="Quick index lookup example">
-            <div class="code-card-head">
-              <span class="code-card-title">Lookup before generating</span>
-              <span class="code-card-tag">index.json v1</span>
+          <div class="hero-showcase" aria-label="Interactive rigged vector preview">
+            <div class="plinth-card">
+              <div class="plinth-topbar">
+                <div
+                  id="hero-vector-tabs"
+                  class="segmented-track segmented-compact"
+                  role="tablist"
+                  aria-label="Featured vectors"
+                ></div>
+                <button
+                  id="hero-anim-toggle"
+                  type="button"
+                  class="btn btn-quiet btn-sm"
+                  aria-pressed="false"
+                >
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5.14v14l11-7-11-7Z" />
+                  </svg>
+                  <span>Animate</span>
+                </button>
+              </div>
+
+              <div id="hero-stage" class="plinth-stage" aria-live="polite">
+                <div class="stage-skeleton" aria-hidden="true"></div>
+              </div>
+
+              <div class="plinth-footer">
+                <div id="hero-parts" class="plinth-parts" aria-label="Isolate vector layers"></div>
+                <button id="hero-open-inspector" type="button" class="btn-link">
+                  <span>Inspect</span>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
             </div>
-            <pre><code>const res = await fetch(
-  'https://vectors.itsash.in/index.json'
-);
-const { vectors } = await res.json();
-const chip = vectors.find((v) =&gt; v.tags.includes('mosfet'));
-// chip.parts -&gt; ['p-substrate', 'gate-electrode', 'channel-glow', ...]</code></pre>
           </div>
         </div>
       </section>
 
-      <section id="catalog" class="catalog-section" aria-label="Vector catalog">
+      <section id="catalog" class="catalog-section" aria-labelledby="catalog-heading">
         <div class="container">
-          <div class="toolbar">
-            <label class="search-field">
-              <span class="sr-only">Search vectors by name, tag, or layer part</span>
-              <input
-                id="search-input"
-                type="search"
-                placeholder="Search ic, mosfet, gate, dna, rocket, bot..."
-                autocomplete="off"
-              />
-            </label>
+          <div class="section-head catalog-head">
+            <div class="section-head-copy">
+              <h2 id="catalog-heading" class="section-title">Vector Library</h2>
+              <p id="catalog-status" class="section-subtitle tabular-nums" aria-live="polite">
+                Loading rigged vectors...
+              </p>
+            </div>
 
-            <div id="category-tabs" class="segmented-track" role="tablist" aria-label="Filter by category"></div>
-
-            <div class="palette-switcher" role="group" aria-label="Live SVG style tokens">
-              <span class="palette-label">Style tokens</span>
-              <div id="palette-buttons" class="palette-track"></div>
+            <div class="palette-control" role="group" aria-label="Live SVG style tokens">
+              <span class="control-label">Style tokens</span>
+              <div id="palette-buttons" class="segmented-track"></div>
             </div>
           </div>
 
-          <div id="catalog-status" class="catalog-meta" aria-live="polite"></div>
+          <div class="catalog-toolbar">
+            <div class="search-wrap">
+              <label for="search-input" class="sr-only">
+                Search vectors by name, category, tag, or layer ID
+              </label>
+              <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+              <input
+                id="search-input"
+                class="search-input"
+                type="search"
+                placeholder="Search vectors, tags, or #layer..."
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <button
+                id="search-clear"
+                type="button"
+                class="search-clear"
+                aria-label="Clear search"
+                hidden
+              >
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                  <path d="M18 6 6 18M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
 
-          <div id="vector-grid" class="vector-grid"></div>
+            <div
+              id="category-tabs"
+              class="segmented-track category-track"
+              role="tablist"
+              aria-label="Filter by category"
+            ></div>
+          </div>
 
-          <div id="empty-state" class="empty-state" hidden>
-            <p>No vectors match your filter yet.</p>
-            <button id="clear-filters" type="button" class="btn-secondary">Reset filters</button>
+          <div id="vector-grid" class="vector-grid" aria-busy="true"></div>
+
+          <div id="empty-state" class="state-panel" hidden>
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <h3 class="state-title">No vectors match your filter</h3>
+            <p class="state-desc">Try another keyword, layer name, or switch back to all categories.</p>
+            <button id="clear-filters" type="button" class="btn btn-secondary">Reset filters</button>
+          </div>
+
+          <div id="error-state" class="state-panel" hidden role="alert">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 8v5M12 16h.01" />
+            </svg>
+            <h3 class="state-title">Could not load catalog</h3>
+            <p id="error-message" class="state-desc">Check your connection and try loading index.json again.</p>
+            <button id="retry-load" type="button" class="btn btn-secondary">Try again</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="architecture" class="architecture-section" aria-labelledby="arch-heading">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-head-copy">
+              <h2 id="arch-heading" class="section-title">Structured for animation engines</h2>
+              <p class="section-subtitle">
+                Every asset adheres to three predictable contracts so motion tooling can target parts without manual cleanup.
+              </p>
+            </div>
+          </div>
+
+          <div class="bento-grid">
+            <article class="bento-card bento-wide">
+              <div class="bento-copy">
+                <h3 class="bento-title">Semantic <code>&lt;g id&gt;</code> layer rigs</h3>
+                <p class="bento-desc">
+                  Each functional component sits inside a named group so timelines can lift lids, pulse currents, or orbit electrons independently.
+                </p>
+              </div>
+              <ul class="layer-ledger" aria-label="Example layer hierarchy">
+                <li class="ledger-row">
+                  <code>#package-body</code>
+                  <span>Base chassis geometry</span>
+                </li>
+                <li class="ledger-row">
+                  <code>#bond-wires</code>
+                  <span>Stroke-dash signal path</span>
+                </li>
+                <li class="ledger-row">
+                  <code>#silicon-die</code>
+                  <span>Core reveal target</span>
+                </li>
+                <li class="ledger-row">
+                  <code>#lid</code>
+                  <span>Separable cutaway cover</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="bento-card">
+              <div class="bento-copy">
+                <h3 class="bento-title">Five portable CSS tokens</h3>
+                <p class="bento-desc">
+                  Override five custom properties to retheme any vector in place, with built-in fallback hex values.
+                </p>
+              </div>
+              <ul id="arch-token-list" class="token-ledger" aria-label="Active SVG token values"></ul>
+            </article>
+
+            <article class="bento-card">
+              <div class="bento-copy">
+                <h3 class="bento-title">Validated static safety</h3>
+                <p class="bento-desc">
+                  Every commit passes schema and security validation before publishing to GitHub Pages.
+                </p>
+              </div>
+              <ul class="spec-ledger">
+                <li class="ledger-row">
+                  <span>ViewBox</span>
+                  <code class="tabular-nums">0 0 512 512</code>
+                </li>
+                <li class="ledger-row">
+                  <span>Scripts &amp; handlers</span>
+                  <span>Zero allowed</span>
+                </li>
+                <li class="ledger-row">
+                  <span>ForeignObject</span>
+                  <span>Zero allowed</span>
+                </li>
+                <li class="ledger-row">
+                  <span>Manifest</span>
+                  <code>index.json</code>
+                </li>
+                <li class="ledger-row">
+                  <span>Delivery</span>
+                  <span>Static CORS CDN</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="api" class="api-section" aria-labelledby="api-heading">
+        <div class="container api-grid">
+          <div class="api-copy">
+            <h2 id="api-heading" class="section-title">Lookup before you generate</h2>
+            <p class="section-subtitle">
+              Query the machine-readable manifest to match tags, inspect animatable part IDs, and fetch clean SVG markup with zero authentication.
+            </p>
+            <div class="api-actions">
+              <a
+                href="./index.json"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary"
+              >Open index.json</a>
+              <a
+                href="https://github.com/its-ash/slowframe-vectors"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-quiet"
+              >Source on GitHub</a>
+            </div>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-panel-bar">
+              <div
+                id="snippet-tabs"
+                class="segmented-track segmented-compact"
+                role="tablist"
+                aria-label="Code snippets"
+              >
+                <button type="button" role="tab" class="seg-btn" data-snippet="fetch" aria-selected="true">
+                  Fetch API
+                </button>
+                <button type="button" role="tab" class="seg-btn" data-snippet="html" aria-selected="false">
+                  HTML
+                </button>
+                <button type="button" role="tab" class="seg-btn" data-snippet="css" aria-selected="false">
+                  CSS Tokens
+                </button>
+              </div>
+              <button id="copy-snippet-btn" type="button" class="btn btn-quiet btn-sm">Copy</button>
+            </div>
+            <pre class="code-panel-body"><code id="snippet-code"></code></pre>
           </div>
         </div>
       </section>
@@ -118,34 +371,45 @@ const chip = vectors.find((v) =&gt; v.tags.includes('mosfet'));
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <p>
-          Maintained for <strong>SlowFrame Motion 3D</strong>. MIT License.
+        <p class="footer-meta">
+          SlowFrame Vectors <span aria-hidden="true">/</span> MIT License
         </p>
-        <p class="footer-links">
-          <a href="./index.json" target="_blank" rel="noopener">JSON Manifest</a>
-          <a href="https://github.com/its-ash/slowframe-vectors" target="_blank" rel="noopener">Source on GitHub</a>
-        </p>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="./index.json" target="_blank" rel="noopener noreferrer">JSON Manifest</a>
+          <a href="https://github.com/its-ash/slowframe-vectors" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/its-ash/slowframe" target="_blank" rel="noopener noreferrer">SlowFrame</a>
+        </nav>
       </div>
     </footer>
 
-    <dialog id="inspector-dialog" closedby="any" aria-labelledby="inspector-title">
+    <dialog id="inspector-dialog" class="inspector-dialog" closedby="any" aria-labelledby="inspector-title">
       <div class="dialog-shell">
         <div class="dialog-header">
           <div class="dialog-title-wrap">
-            <h1 id="inspector-title" class="dialog-title">Vector Inspector</h1>
-            <span id="inspector-category" class="pill-badge"></span>
+            <h2 id="inspector-title" class="dialog-title">Vector Inspector</h2>
+            <span id="inspector-category" class="badge"></span>
           </div>
-          <form method="dialog">
-            <button type="submit" class="btn-icon" aria-label="Close inspector" autofocus>&times;</button>
-          </form>
+          <button
+            id="dialog-close-btn"
+            type="button"
+            class="btn btn-icon"
+            aria-label="Close inspector"
+            autofocus
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
         </div>
 
         <div class="dialog-body">
           <div class="inspector-stage-col">
             <div id="inspector-stage" class="inspector-stage"></div>
             <div class="inspector-stage-bar">
-              <button id="toggle-demo-anim" type="button" class="btn-secondary">Animate parts</button>
-              <span id="inspector-meta" class="inspector-meta tabular-nums"></span>
+              <button id="toggle-demo-anim" type="button" class="btn btn-secondary btn-sm" aria-pressed="false">
+                Animate parts
+              </button>
+              <div id="inspector-meta" class="inspector-meta tabular-nums"></div>
             </div>
           </div>
 
@@ -154,24 +418,28 @@ const chip = vectors.find((v) =&gt; v.tags.includes('mosfet'));
 
             <div class="inspector-block">
               <div class="block-label">
-                <span>Animatable layers (<code>&lt;g id&gt;</code>)</span>
-                <button id="clear-part-focus" type="button" class="link-btn" hidden>Show all</button>
+                <span>Animatable layers</span>
+                <button id="clear-part-focus" type="button" class="btn-link" hidden>Show all</button>
               </div>
-              <div id="inspector-parts" class="parts-list"></div>
+              <div id="inspector-parts" class="chip-group"></div>
             </div>
 
             <div class="inspector-block">
-              <div class="block-label">Search tags</div>
-              <div id="inspector-tags" class="tags-list"></div>
+              <div class="block-label">
+                <span>Search tags</span>
+              </div>
+              <div id="inspector-tags" class="chip-group"></div>
             </div>
 
-            <div class="inspector-block">
-              <div class="block-label">Use this vector</div>
+            <div class="inspector-block inspector-export">
+              <div class="block-label">
+                <span>Export</span>
+              </div>
               <div class="action-grid">
-                <button id="copy-svg-btn" type="button" class="btn-primary">Copy SVG</button>
-                <button id="copy-url-btn" type="button" class="btn-secondary">Copy CDN URL</button>
-                <button id="copy-img-btn" type="button" class="btn-secondary">Copy &lt;img&gt; tag</button>
-                <a id="download-svg-btn" class="btn-secondary" download>Download .svg</a>
+                <button id="copy-svg-btn" type="button" class="btn btn-primary">Copy SVG</button>
+                <button id="copy-url-btn" type="button" class="btn btn-secondary">Copy CDN URL</button>
+                <button id="copy-img-btn" type="button" class="btn btn-secondary">Copy &lt;img&gt; tag</button>
+                <a id="download-svg-btn" class="btn btn-secondary" download>Download .svg</a>
               </div>
             </div>
           </div>
